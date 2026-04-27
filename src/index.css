@@ -1,3 +1,27 @@
+@import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@700,800,900&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-bg text-foreground font-body;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 { @apply font-heading; }
+}
+
+@layer utilities {
+  .glow-accent {
+    box-shadow: 0 0 20px rgba(124, 245, 162, 0.3);
+  }
+  .glow-accent-lg {
+    box-shadow: 0 0 40px rgba(124, 245, 162, 0.2);
+  }
+  .card-hover {
+    @apply transition-all duration-300 hover:-translate-y-1 hover:glow-accent;
+  }
+}
