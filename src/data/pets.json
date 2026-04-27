@@ -1,0 +1,29 @@
+[
+  {
+    "id": "pet1",
+    "name": "Mochi",
+    "species": "Mèo Anh lông ngắn",
+    "age": "2 tuổi",
+    "weight": "4.2kg",
+    "avatar": "https://placehold.co/100x100/13131A/7CF5A2?text=Mochi",
+    "notes": "Dị ứng hải sản",
+    "vaccineDate": "2026-05-05",
+    "services": [
+      { "date": "20/04/2026", "service": "Grooming", "staff": "Minh", "status": "done" },
+      { "date": "25/04/2026", "service": "Hotel (2 đêm)", "staff": "—", "status": "ongoing" }
+    ]
+  },
+  {
+    "id": "pet2",
+    "name": "Buddy",
+    "species": "Chó Golden Retriever",
+    "age": "3 tuổi",
+    "weight": "28kg",
+    "avatar": "https://placehold.co/100x100/13131A/FF6B6B?text=Buddy",
+    "notes": "Sợ tiếng ồn lớn",
+    "vaccineDate": "2026-06-15",
+    "services": [
+      { "date": "15/04/2026", "service": "Tắm & Cắt tỉa", "staff": "Lan", "status": "done" }
+    ]
+  }
+]

@@ -1,0 +1,7 @@
+[
+  { "id": 1, "name": "Chị Hà Linh", "pet": "Mèo Mochi", "avatar": "HL", "text": "PetNest grooming xịn lắm, lần nào Mochi về cũng thơm và đẹp hơn. Camera giám sát giúp mình yên tâm khi đi làm!", "rating": 5 },
+  { "id": 2, "name": "Anh Tuấn Anh", "pet": "Chó Buddy", "avatar": "TA", "text": "Dịch vụ hotel rất chu đáo. Nhân viên báo cáo tình trạng Buddy hàng ngày qua app. Mình sẽ quay lại!", "rating": 5 },
+  { "id": 3, "name": "Chị Minh Châu", "pet": "Thỏ Snowball", "avatar": "MC", "text": "Bác sĩ thú y tư vấn rất tận tâm, giải thích cặn kẽ về chế độ dinh dưỡng cho thỏ. Highly recommend!", "rating": 5 },
+  { "id": 4, "name": "Anh Đức Khoa", "pet": "Chó Shiba", "avatar": "ĐK", "text": "Shop đa dạng sản phẩm, giao hàng nhanh. Đặt lịch online tiện hơn hẳn, không cần gọi điện nữa.", "rating": 4 },
+  { "id": 5, "name": "Chị Thu Hương", "pet": "Mèo Persian", "avatar": "TH", "text": "UI website đẹp, tìm sản phẩm dễ dàng. Camera live feed là tính năng mình thích nhất của PetNest!", "rating": 5 }
+]

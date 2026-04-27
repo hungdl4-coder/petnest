@@ -1,0 +1,32 @@
+[
+  {
+    "id": "grooming",
+    "icon": "🛁",
+    "name": "Grooming",
+    "tagline": "Làm đẹp chuyên nghiệp",
+    "description": "Tắm gội, cắt tỉa, vệ sinh tai mắt bởi đội ngũ groomer được chứng nhận.",
+    "price": "Từ 150,000đ",
+    "duration": "60–120 phút",
+    "features": ["Tắm + sấy lông", "Cắt móng", "Vệ sinh tai", "Nước hoa thú cưng"]
+  },
+  {
+    "id": "hotel",
+    "icon": "🏨",
+    "name": "Pet Hotel",
+    "tagline": "Nghỉ dưỡng 5 sao",
+    "description": "Phòng nghỉ riêng biệt, ăn uống đúng giờ, vui chơi có người giám sát 24/7.",
+    "price": "Từ 250,000đ/đêm",
+    "duration": "Tối thiểu 1 đêm",
+    "features": ["Phòng riêng thoáng mát", "Camera giám sát", "Bữa ăn theo yêu cầu", "Vui chơi buổi chiều"]
+  },
+  {
+    "id": "vet",
+    "icon": "🩺",
+    "name": "Thú Y",
+    "tagline": "Chăm sóc sức khỏe",
+    "description": "Khám tổng quát, tiêm vaccine, tư vấn dinh dưỡng bởi bác sĩ thú y có kinh nghiệm.",
+    "price": "Từ 100,000đ",
+    "duration": "30–60 phút",
+    "features": ["Khám tổng quát", "Tiêm vaccine", "Xét nghiệm cơ bản", "Tư vấn dinh dưỡng"]
+  }
+]
