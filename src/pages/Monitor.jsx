@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import CameraCanvas from '../components/monitor/CameraCanvas'
 import PetStatusSidebar from '../components/monitor/PetStatusSidebar'
+import ImouLivePlayer from '../components/monitor/ImouLivePlayer'
 import SectionTitle from '../components/ui/SectionTitle'
 import Button from '../components/ui/Button'
 
@@ -18,7 +19,7 @@ export default function Monitor() {
             Simulation
           </Button>
           <Button size="sm" variant={mode === 'live' ? 'primary' : 'outline'} onClick={() => setMode('live')}>
-            Live Camera
+            🔴 Live Camera
           </Button>
         </div>
       </div>
@@ -28,16 +29,7 @@ export default function Monitor() {
           {mode === 'simulation' ? (
             ROOMS.map((room) => <CameraCanvas key={room} room={room} />)
           ) : (
-            <div className="bg-surface rounded-2xl border border-white/10 p-12 text-center">
-              <div className="text-5xl mb-4">📷</div>
-              <h3 className="font-heading text-xl font-bold text-foreground mb-2">Kết nối camera IMOU</h3>
-              <p className="text-muted text-sm max-w-md mx-auto">
-                Tính năng live camera yêu cầu đăng nhập và kết nối tài khoản IMOU. Hiện đang ở chế độ demo.
-              </p>
-              <div className="mt-6">
-                <Button variant="outline">Kết nối IMOU →</Button>
-              </div>
-            </div>
+            <ImouLivePlayer />
           )}
         </div>
         <PetStatusSidebar />
