@@ -12,6 +12,29 @@ function getAllUsers() {
   return [...MOCK_USERS, ...extra]
 }
 
+export function getMemberTier(userId) {
+  const stored = localStorage.getItem('petnest-orders')
+  const lsOrders = stored ? JSON.parse(stored) : []
+  const mockOrders = window.__MOCK_ORDERS__ || []
+  const allOrders = [...mockOrders, ...lsOrders]
+  const cutoff = new Date()
+  cutoff.setFullYear(cutoff.getFullYear() - 1)
+
+  const annual = allOrders
+    .filter(
+      (o) =>
+        o.customerId === userId &&
+        o.status !== 'cancelled' &&
+        new Date(o.date || o.createdAt) >= cutoff
+    )
+    .reduce((sum, o) => sum + (o.total || 0), 0)
+
+  if (annual >= 15_000_000) return { tier: 'diamond', label: 'Kim cương', emoji: '💎', discount: 0.15, spending: annual }
+  if (annual >= 8_000_000)  return { tier: 'gold',    label: 'Vàng',      emoji: '🥇', discount: 0.10, spending: annual }
+  if (annual >= 3_000_000)  return { tier: 'silver',  label: 'Bạc',       emoji: '🥈', discount: 0.05, spending: annual }
+  return { tier: 'none', label: '', emoji: '', discount: 0, spending: annual }
+}
+
 export const useAuthStore = create(
   persist(
     (set, get) => ({
