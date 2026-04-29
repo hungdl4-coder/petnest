@@ -11,6 +11,7 @@ import Monitor from './pages/Monitor'
 import MyPets from './pages/MyPets'
 import About from './pages/About'
 import Contact from './pages/Contact'
+import Profile from './pages/Profile'
 import Login from './pages/Login'
 import Register from './pages/Register'
 
@@ -55,11 +56,12 @@ export default function App() {
         <Route path="shop" element={<Shop />} />
         <Route path="shop/:productId" element={<ProductDetail />} />
         <Route path="services" element={<Services />} />
-        <Route path="booking" element={<ProtectedRoute><Booking /></ProtectedRoute>} />
+        <Route path="booking" element={<Booking />} />
         <Route path="monitor" element={<Monitor />} />
         <Route path="my-pets" element={<ProtectedRoute><MyPets /></ProtectedRoute>} />
         <Route path="about" element={<About />} />
         <Route path="contact" element={<Contact />} />
+        <Route path="profile" element={<Profile />} />
       </Route>
     </Routes>
   )
