@@ -1,6 +1,7 @@
-import { useState, useEffect } from 'react'
-import { Link, NavLink } from 'react-router-dom'
+import { useState, useEffect, useRef } from 'react'
+import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { useCartStore } from '../../store/cartStore'
+import { useAuthStore } from '../../store/authStore'
 
 const links = [
   { to: '/', label: 'Trang chủ' },
@@ -14,14 +15,38 @@ const links = [
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+  const [dropdownOpen, setDropdownOpen] = useState(false)
+  const dropdownRef = useRef(null)
   const count = useCartStore((s) => s.count())
   const toggleCart = useCartStore((s) => s.toggleCart)
+  const user = useAuthStore((s) => s.user)
+  const logout = useAuthStore((s) => s.logout)
+  const isAdmin = useAuthStore((s) => s.isAdmin)
+  const navigate = useNavigate()
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20)
     window.addEventListener('scroll', onScroll)
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
+
+  useEffect(() => {
+    function handleClick(e) {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
+        setDropdownOpen(false)
+      }
+    }
+    document.addEventListener('mousedown', handleClick)
+    return () => document.removeEventListener('mousedown', handleClick)
+  }, [])
+
+  function handleLogout() {
+    logout()
+    setDropdownOpen(false)
+    navigate('/')
+  }
+
+  const initials = user ? user.name.split(' ').map((w) => w[0]).join('').slice(0, 2).toUpperCase() : ''
 
   return (
     <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? 'bg-bg/90 backdrop-blur border-b border-surface' : 'bg-transparent'}`}>
@@ -57,6 +82,47 @@ export default function Navbar() {
             )}
           </button>
 
+          {!user ? (
+            <Link
+              to="/login"
+              className="hidden md:block bg-accent text-bg text-sm font-semibold px-4 py-2 rounded-full hover:bg-accent/90 transition-colors"
+            >
+              Đăng nhập
+            </Link>
+          ) : (
+            <div className="relative" ref={dropdownRef}>
+              <button
+                onClick={() => setDropdownOpen(!dropdownOpen)}
+                className="flex items-center gap-2 hover:text-accent transition-colors"
+              >
+                <div className="w-8 h-8 rounded-full bg-accent text-bg text-xs font-bold flex items-center justify-center">
+                  {initials}
+                </div>
+                <span className="hidden md:block text-sm font-medium text-foreground">{user.name.split(' ').pop()}</span>
+              </button>
+
+              {dropdownOpen && (
+                <div className="absolute right-0 top-10 w-44 bg-surface border border-surface rounded-xl shadow-xl py-1 z-50">
+                  {isAdmin() && (
+                    <Link
+                      to="/admin"
+                      onClick={() => setDropdownOpen(false)}
+                      className="block px-4 py-2 text-sm text-accent hover:bg-bg transition-colors"
+                    >
+                      ⚙️ Admin Panel
+                    </Link>
+                  )}
+                  <button
+                    onClick={handleLogout}
+                    className="block w-full text-left px-4 py-2 text-sm text-foreground hover:bg-bg hover:text-accent transition-colors"
+                  >
+                    Đăng xuất
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
+
           <button
             className="md:hidden text-foreground"
             onClick={() => setMenuOpen(!menuOpen)}
@@ -77,6 +143,15 @@ export default function Navbar() {
               {l.label}
             </NavLink>
           ))}
+          {!user ? (
+            <Link to="/login" onClick={() => setMenuOpen(false)} className="text-sm font-medium text-accent">
+              Đăng nhập
+            </Link>
+          ) : (
+            <button onClick={() => { handleLogout(); setMenuOpen(false) }} className="text-left text-sm font-medium text-foreground">
+              Đăng xuất ({user.name})
+            </button>
+          )}
         </div>
       )}
     </nav>
