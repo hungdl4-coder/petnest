@@ -12,9 +12,10 @@ export default {
         foreground: '#F0F0F0',
       },
       fontFamily: {
-        heading: ['"Cabinet Grotesk"', 'sans-serif'],
-        body: ['"DM Sans"', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'monospace'],
+        heading: ['"Be Vietnam Pro"', 'sans-serif'],
+        body:    ['"Be Vietnam Pro"', 'sans-serif'],
+        sans:    ['"Be Vietnam Pro"', 'sans-serif'],
+        mono:    ['"JetBrains Mono"', 'monospace'],
       },
     },
   },
