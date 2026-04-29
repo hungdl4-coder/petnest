@@ -5,8 +5,17 @@ import DataTable from '../../components/admin/DataTable'
 const STATUS_COLORS = { pending: 'text-yellow-400', confirmed: 'text-blue-400', completed: 'text-green-400', cancelled: 'text-red-400' }
 const STATUS_LABELS = { pending: 'Chờ xác nhận', confirmed: 'Đã xác nhận', completed: 'Hoàn thành', cancelled: 'Đã hủy' }
 
+function useAllBookings() {
+  const stored = localStorage.getItem('petnest-bookings')
+  const lsBookings = stored ? JSON.parse(stored) : []
+  return [...MOCK_BOOKINGS, ...lsBookings].sort((a, b) =>
+    new Date(b.date || b.createdAt) - new Date(a.date || a.createdAt)
+  )
+}
+
 export default function AdminBookings() {
-  const [bookings, setBookings] = useState(MOCK_BOOKINGS)
+  const allBookings = useAllBookings()
+  const [bookings, setBookings] = useState(allBookings)
   const [view, setView] = useState('list')
 
   function setStatus(id, status) {

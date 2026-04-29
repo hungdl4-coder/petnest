@@ -19,8 +19,17 @@ const NEXT_STATUS = {
   processing: 'completed',
 }
 
+function useAllOrders() {
+  const stored = localStorage.getItem('petnest-orders')
+  const lsOrders = stored ? JSON.parse(stored) : []
+  return [...MOCK_ORDERS, ...lsOrders].sort((a, b) =>
+    new Date(b.date || b.createdAt) - new Date(a.date || a.createdAt)
+  )
+}
+
 export default function AdminOrders() {
-  const [orders, setOrders] = useState(MOCK_ORDERS)
+  const allOrders = useAllOrders()
+  const [orders, setOrders] = useState(allOrders)
   const [filterStatus, setFilterStatus] = useState('all')
   const [filterType, setFilterType] = useState('all')
 
