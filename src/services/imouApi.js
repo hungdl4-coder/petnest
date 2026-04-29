@@ -2,6 +2,11 @@ import CryptoJS from 'crypto-js'
 
 const APP_ID = 'lc4c6530b08cf345e2'
 const APP_SECRET = 'db8bec9bb8664a4789600ec134a668'
+
+// Camera info from device label
+const CAMERA_SERIAL = '7924DAAPSFF5B7C'
+const CAMERA_CODE = 'L2F71DC5'
+
 const BASE_URL = '/imou-api/openapi/http/api'
 
 let _token = null
@@ -23,7 +28,7 @@ async function call(cmd, params = {}, token = null) {
   })
   const json = await res.json()
   if (json.result?.code !== '0') {
-    throw new Error(`IMOU ${cmd} error: ${json.result?.msg} (${json.result?.code})`)
+    throw new Error(`IMOU [${cmd}] ${json.result?.msg ?? 'error'} (code: ${json.result?.code})`)
   }
   return json.params?.data ?? json.params
 }
@@ -36,6 +41,15 @@ async function getToken() {
   return _token
 }
 
+// Bind camera to this developer app using serial number + security code
+export async function bindCamera() {
+  const token = await getToken()
+  await call('bindDeviceByCloudId', {
+    deviceId: CAMERA_SERIAL,
+    checkCode: CAMERA_CODE,
+  }, token)
+}
+
 export async function fetchDeviceList() {
   const token = await getToken()
   const data = await call('deviceBaseList', { bindingNum: 50, beginNum: 0 }, token)
@@ -44,7 +58,7 @@ export async function fetchDeviceList() {
 
 export async function fetchLiveStreamUrl(deviceId) {
   const token = await getToken()
-  // protocol 2 = HLS
+  // protocol: 2 = HLS (playable in browser via hls.js)
   const data = await call('getLiveStreamInfo', { deviceId, streamId: 0, protocol: 2 }, token)
   return data.hls ?? data.url ?? null
 }
