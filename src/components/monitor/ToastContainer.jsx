@@ -20,7 +20,7 @@ function Toast({ toast, onDismiss }) {
   return (
     <div
       className="pointer-events-auto bg-surface border border-accent/30 rounded-xl px-4 py-3 shadow-[0_0_20px_rgba(124,245,162,0.15)] max-w-xs"
-      style={{ animation: 'slideIn 0.3s ease-out' }}
+      style={{ animation: 'slideIn 0.3s ease-out forwards' }}
     >
       <p className="text-sm text-foreground">{toast.text}</p>
     </div>

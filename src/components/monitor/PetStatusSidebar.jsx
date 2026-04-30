@@ -12,9 +12,14 @@ export default function PetStatusSidebar({ pets, metrics, feed }) {
       <div className="bg-surface rounded-2xl border border-white/5 p-5">
         <h3 className="font-heading font-semibold text-foreground mb-4">{t('sidebar.title')}</h3>
         <div className="flex flex-col gap-4">
+          {pets.length === 0 && (
+            <p className="text-muted text-xs text-center py-4">Không có thú cưng</p>
+          )}
           {pets.map((pet) => {
             const mood = MOOD_MAP[pet.mood] || MOOD_MAP.relaxing
-            const progress = Math.round(((pet.stateDuration - pet.stateTimer) / pet.stateDuration) * 100)
+            const progress = pet.stateDuration > 0
+              ? Math.round(((pet.stateDuration - pet.stateTimer) / pet.stateDuration) * 100)
+              : 0
             return (
               <div key={pet.id} className="bg-bg rounded-xl p-4 border border-white/5">
                 <div className="flex items-center gap-3 mb-3">

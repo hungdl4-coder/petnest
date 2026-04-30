@@ -1,5 +1,5 @@
 // src/components/monitor/CameraCanvas.jsx
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 
 // Target positions per room/state [x_ratio, y_ratio] of canvas W/H
 const PET_TARGETS = {
@@ -297,19 +297,11 @@ export default function CameraCanvas({ roomId, roomLabel, pets }) {
   const animRef = useRef(null)
   const posRef = useRef({}) // { petId: { x, y } }
   const petsRef = useRef(pets)
-  const [time, setTime] = useState('')
 
   // Keep petsRef in sync with latest pets prop (avoids stale closure in rAF)
   useEffect(() => {
     petsRef.current = pets
   }, [pets])
-
-  // Clock update
-  useEffect(() => {
-    setTime(new Date().toLocaleTimeString('vi-VN'))
-    const t = setInterval(() => setTime(new Date().toLocaleTimeString('vi-VN')), 1000)
-    return () => clearInterval(t)
-  }, [])
 
   // Init pet positions on first render
   useEffect(() => {

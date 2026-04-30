@@ -66,6 +66,10 @@ export function useSimulation() {
 
   const [toasts, setToasts] = useState([])
   const feedId = useRef(2)
+  const petsRef = useRef([]) // mirror of pets state for use in intervals (avoids side effects inside updaters)
+
+  // Sync petsRef whenever pets change
+  useEffect(() => { petsRef.current = pets }, [pets])
 
   // Main tick — advance state timers every second
   useEffect(() => {
@@ -93,18 +97,16 @@ export function useSimulation() {
     return () => clearInterval(tick)
   }, [])
 
-  // Temp + activity fluctuation every 5s
+  // Temp + activity fluctuation every 5s (reads pets via petsRef — no side-effects inside setPets)
   useEffect(() => {
     const tick = setInterval(() => {
-      setPets((p) => {
-        const active = p.filter((pet) => !['sleeping', 'lying_down', 'waiting'].includes(pet.state)).length
-        setMetrics((m) => ({
-          ...m,
-          temp:     parseFloat(clamp(m.temp + (Math.random() - 0.5) * 0.4, 23, 26).toFixed(1)),
-          activity: Math.round((active / p.length) * 100),
-        }))
-        return p
-      })
+      const p = petsRef.current
+      const active = p.filter((pet) => !['sleeping', 'lying_down', 'waiting'].includes(pet.state)).length
+      setMetrics((m) => ({
+        ...m,
+        temp:     parseFloat(clamp(m.temp + (Math.random() - 0.5) * 0.4, 23, 26).toFixed(1)),
+        activity: p.length > 0 ? Math.round((active / p.length) * 100) : 0,
+      }))
     }, 5000)
     return () => clearInterval(tick)
   }, [])
