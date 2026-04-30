@@ -1,8 +1,10 @@
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import Button from '../ui/Button'
 
 export default function Hero() {
+  const { t } = useTranslation()
   const titleRef = useRef(null)
 
   useEffect(() => {
@@ -19,7 +21,6 @@ export default function Hero() {
 
   return (
     <section className="relative min-h-screen flex items-center overflow-hidden">
-      {/* Animated gradient background */}
       <div className="absolute inset-0 bg-bg">
         <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-accent/5 rounded-full blur-3xl animate-pulse" />
         <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-danger/5 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1s' }} />
@@ -28,27 +29,27 @@ export default function Hero() {
       <div className="relative max-w-7xl mx-auto px-6 py-32 grid md:grid-cols-2 gap-16 items-center">
         <div ref={titleRef}>
           <span className="font-mono text-accent text-sm tracking-widest uppercase mb-6 block">
-            🐾 Cửa hàng thú cưng cao cấp
+            {t('hero.tagline')}
           </span>
           <h1 className="font-heading text-6xl md:text-7xl font-black text-foreground leading-tight mb-6">
-            Yêu thương<br />
-            <span className="text-accent">thú cưng</span><br />
-            của bạn
+            {t('hero.title1')}<br />
+            <span className="text-accent">{t('hero.title2')}</span><br />
+            {t('hero.title3')}
           </h1>
           <p className="text-muted text-lg leading-relaxed mb-8 max-w-md">
-            Grooming chuyên nghiệp, hotel 5 sao và camera giám sát trực tiếp — tất cả trong một nơi.
+            {t('hero.desc')}
           </p>
           <div className="flex flex-wrap gap-4">
             <Link to="/services">
-              <Button size="lg">Khám phá dịch vụ</Button>
+              <Button size="lg">{t('hero.cta1')}</Button>
             </Link>
             <Link to="/monitor">
-              <Button size="lg" variant="outline">📷 Xem camera live</Button>
+              <Button size="lg" variant="outline">{t('hero.cta2')}</Button>
             </Link>
           </div>
 
           <div className="flex gap-8 mt-12">
-            {[['500+', 'Khách hàng'], ['3', 'Dịch vụ'], ['4.9★', 'Đánh giá']].map(([num, label]) => (
+            {[['500+', t('hero.stat_customers')], ['3', t('hero.stat_services')], ['4.9★', t('hero.stat_rating')]].map(([num, label]) => (
               <div key={label}>
                 <div className="font-heading text-2xl font-bold text-accent">{num}</div>
                 <div className="text-muted text-sm">{label}</div>
@@ -57,7 +58,6 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Floating pet cards */}
         <div className="relative hidden md:block h-96">
           {[
             { emoji: '🐱', name: 'Mochi', top: '10%', left: '20%', delay: '0s' },

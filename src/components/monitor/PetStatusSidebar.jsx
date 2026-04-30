@@ -9,7 +9,7 @@ export default function PetStatusSidebar({ pets, metrics, feed }) {
     <div className="w-full md:w-80 flex-shrink-0 flex flex-col gap-4">
 
       {/* Pet Status Cards */}
-      <div className="bg-surface rounded-2xl border border-white/5 p-5">
+      <div className="bg-surface rounded-2xl border border-border p-5">
         <h3 className="font-heading font-semibold text-foreground mb-4">{t('sidebar.title')}</h3>
         <div className="flex flex-col gap-4">
           {pets.length === 0 && (
@@ -21,7 +21,7 @@ export default function PetStatusSidebar({ pets, metrics, feed }) {
               ? Math.round(((pet.stateDuration - pet.stateTimer) / pet.stateDuration) * 100)
               : 0
             return (
-              <div key={pet.id} className="bg-bg rounded-xl p-4 border border-white/5">
+              <div key={pet.id} className="bg-bg rounded-xl p-4 border border-border">
                 <div className="flex items-center gap-3 mb-3">
                   <div className="w-10 h-10 rounded-full flex items-center justify-center text-xl"
                     style={{ background: pet.color + '22' }}>
@@ -42,7 +42,7 @@ export default function PetStatusSidebar({ pets, metrics, feed }) {
                   </span>
                   <span className="font-mono text-xs text-muted">{progress}%</span>
                 </div>
-                <div className="w-full bg-bg rounded-full h-1.5 border border-white/5">
+                <div className="w-full bg-bg rounded-full h-1.5 border border-border">
                   <div className="h-1.5 rounded-full transition-all duration-1000"
                     style={{ width: `${progress}%`, background: pet.color }} />
                 </div>
@@ -56,7 +56,7 @@ export default function PetStatusSidebar({ pets, metrics, feed }) {
       </div>
 
       {/* Health Metrics */}
-      <div className="bg-surface rounded-2xl border border-white/5 p-5">
+      <div className="bg-surface rounded-2xl border border-border p-5">
         <h4 className="font-mono text-xs text-muted uppercase tracking-wider mb-3">
           {t('sidebar.metrics')}
         </h4>
@@ -68,13 +68,13 @@ export default function PetStatusSidebar({ pets, metrics, feed }) {
       </div>
 
       {/* Activity Feed */}
-      <div className="bg-surface rounded-2xl border border-white/5 p-5">
+      <div className="bg-surface rounded-2xl border border-border p-5">
         <h4 className="font-mono text-xs text-muted uppercase tracking-wider mb-3">
           {t('sidebar.notifications')}
         </h4>
         <div className="flex flex-col gap-2 max-h-48 overflow-y-auto" style={{ scrollbarWidth: 'none' }}>
           {feed.map((item) => (
-            <div key={item.id} className="text-xs p-2 rounded-lg bg-bg border border-white/5">
+            <div key={item.id} className="text-xs p-2 rounded-lg bg-bg border border-border">
               <p className="text-foreground">{item.text}</p>
               <p className="text-muted mt-0.5 font-mono">{item.time}</p>
             </div>
@@ -93,7 +93,7 @@ function MetricRow({ icon, label, value, ratio, color }) {
         <span className="text-muted text-xs">{icon} {label}</span>
         <span className="font-mono text-xs text-foreground">{value}</span>
       </div>
-      <div className="w-full bg-bg rounded-full h-1.5 border border-white/5">
+      <div className="w-full bg-bg rounded-full h-1.5 border border-border">
         <div className="h-1.5 rounded-full transition-all duration-1000"
           style={{ width: `${Math.min(100, Math.max(0, ratio * 100))}%`, background: color }} />
       </div>

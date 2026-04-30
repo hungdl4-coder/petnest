@@ -2,6 +2,7 @@
   {
     "id": "p1",
     "name": "Thức ăn Royal Canin cho mèo",
+    "name_en": "Royal Canin Cat Food",
     "category": "food",
     "pet": "cat",
     "price": 320000,
@@ -11,11 +12,13 @@
     "reviews": 142,
     "image": "https://placehold.co/400x400/13131A/7CF5A2?text=Royal+Canin",
     "description": "Thức ăn hạt cao cấp dành riêng cho mèo trưởng thành, giàu protein và dưỡng chất thiết yếu.",
+    "description_en": "Premium dry food specially formulated for adult cats, rich in protein and essential nutrients.",
     "inStock": true
   },
   {
     "id": "p2",
     "name": "Vòng cổ da bò cho chó",
+    "name_en": "Leather Dog Collar",
     "category": "accessories",
     "pet": "dog",
     "price": 150000,
@@ -25,11 +28,13 @@
     "reviews": 38,
     "image": "https://placehold.co/400x400/13131A/7CF5A2?text=Dog+Collar",
     "description": "Vòng cổ da bò thật, bền đẹp, có thể điều chỉnh kích thước phù hợp mọi giống chó.",
+    "description_en": "Genuine leather collar, durable and stylish, adjustable size to fit all dog breeds.",
     "inStock": true
   },
   {
     "id": "p3",
     "name": "Chuồng lưới inox cho thỏ",
+    "name_en": "Stainless Steel Rabbit Cage",
     "category": "accessories",
     "pet": "other",
     "price": 450000,
@@ -39,11 +44,13 @@
     "reviews": 21,
     "image": "https://placehold.co/400x400/13131A/7CF5A2?text=Rabbit+Cage",
     "description": "Chuồng inox cao cấp, thoáng khí, dễ vệ sinh, phù hợp cho thỏ và các thú nhỏ.",
+    "description_en": "Premium stainless steel cage, well-ventilated, easy to clean, suitable for rabbits and small pets.",
     "inStock": true
   },
   {
     "id": "p4",
     "name": "Sữa tắm cho chó mèo Bio",
+    "name_en": "Bio Pet Shampoo",
     "category": "grooming",
     "pet": "both",
     "price": 85000,
@@ -53,11 +60,13 @@
     "reviews": 89,
     "image": "https://placehold.co/400x400/13131A/7CF5A2?text=Pet+Shampoo",
     "description": "Sữa tắm chiết xuất tự nhiên, không kích ứng da, giúp lông bóng mượt và thơm lâu.",
+    "description_en": "Natural extract shampoo, non-irritating, leaves coat shiny and long-lasting fresh.",
     "inStock": true
   },
   {
     "id": "p5",
     "name": "Pate Whiskas cho mèo con",
+    "name_en": "Whiskas Kitten Pate",
     "category": "food",
     "pet": "cat",
     "price": 25000,
@@ -67,11 +76,13 @@
     "reviews": 203,
     "image": "https://placehold.co/400x400/13131A/7CF5A2?text=Pate+Whiskas",
     "description": "Pate mềm giàu dinh dưỡng cho mèo con từ 2-12 tháng tuổi.",
+    "description_en": "Soft, nutrition-rich pate for kittens aged 2–12 months.",
     "inStock": true
   },
   {
     "id": "p6",
     "name": "Thuốc nhỏ gáy Frontline chó",
+    "name_en": "Frontline Spot-On for Dogs",
     "category": "medicine",
     "pet": "dog",
     "price": 120000,
@@ -81,11 +92,13 @@
     "reviews": 311,
     "image": "https://placehold.co/400x400/13131A/7CF5A2?text=Frontline",
     "description": "Phòng và trị ve, bọ chét hiệu quả trong 1 tháng. An toàn cho chó từ 2kg trở lên.",
+    "description_en": "Effective tick and flea prevention for 1 month. Safe for dogs from 2kg and above.",
     "inStock": true
   },
   {
     "id": "p7",
     "name": "Đồ chơi cần câu mèo",
+    "name_en": "Cat Feather Wand Toy",
     "category": "accessories",
     "pet": "cat",
     "price": 45000,
@@ -95,11 +108,13 @@
     "reviews": 67,
     "image": "https://placehold.co/400x400/13131A/7CF5A2?text=Cat+Toy",
     "description": "Cần câu mèo dài 60cm, lông vũ thay thế được, giúp mèo vận động và giảm stress.",
+    "description_en": "60cm cat wand with replaceable feather tip, promotes exercise and reduces stress.",
     "inStock": true
   },
   {
     "id": "p8",
     "name": "Thức ăn Pedigree cho chó lớn",
+    "name_en": "Pedigree Large Breed Dog Food",
     "category": "food",
     "pet": "dog",
     "price": 285000,
@@ -109,6 +124,7 @@
     "reviews": 178,
     "image": "https://placehold.co/400x400/13131A/7CF5A2?text=Pedigree",
     "description": "Thức ăn khô cân bằng dinh dưỡng cho chó lớn trên 25kg, giúp xương chắc và cơ bắp khỏe.",
+    "description_en": "Balanced dry food for large dogs over 25kg, supports strong bones and healthy muscles.",
     "inStock": false
   }
 ]

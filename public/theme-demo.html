@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PetNest — Theme Demo</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Be Vietnam Pro', sans-serif;
+  transition: background 0.4s, color 0.4s;
+}
+
+/* ── Theme Switcher Bar ── */
+.switcher {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: #111; padding: 10px 24px;
+  display: flex; align-items: center; gap: 12px;
+  border-bottom: 1px solid #333;
+}
+.switcher span { color: #888; font-size: 12px; font-weight: 600; letter-spacing: 1px; }
+.sw-btn {
+  padding: 6px 18px; border-radius: 99px; border: 2px solid transparent;
+  font-size: 12px; font-weight: 700; cursor: pointer; transition: all 0.2s;
+  font-family: 'Be Vietnam Pro', sans-serif;
+}
+.sw-btn:hover { opacity: 0.85; }
+.sw-btn.active { outline: 3px solid #fff; outline-offset: 2px; }
+.sw-a { background: #9B7FD4; color: #fff; }
+.sw-b { background: #FF7B5A; color: #fff; }
+.sw-c { background: #5BBF4E; color: #fff; }
+
+/* ── Page layout ── */
+.page { padding-top: 52px; min-height: 100vh; }
+
+/* ── Navbar ── */
+.nav {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 48px; border-bottom: 1px solid var(--border);
+  position: sticky; top: 52px; z-index: 50; backdrop-filter: blur(12px);
+  background: var(--nav-bg);
+}
+.nav-logo { font-size: 18px; font-weight: 800; color: var(--accent); display: flex; align-items: center; gap: 6px; }
+.nav-links { display: flex; gap: 24px; }
+.nav-link { font-size: 13px; color: var(--muted); cursor: pointer; transition: color 0.2s; }
+.nav-link:hover, .nav-link.active { color: var(--accent); font-weight: 600; }
+.nav-actions { display: flex; align-items: center; gap: 12px; }
+.nav-btn { padding: 8px 20px; border-radius: 99px; background: var(--accent); color: var(--accent-fg); font-size: 12px; font-weight: 700; border: none; cursor: pointer; }
+.lang-toggle { font-size: 11px; color: var(--muted); cursor: pointer; font-weight: 600; }
+
+/* ── Hero ── */
+.hero {
+  text-align: center; padding: 64px 48px 48px;
+  background: linear-gradient(180deg, var(--hero-top) 0%, var(--bg) 100%);
+}
+.hero-tag { font-size: 10px; font-weight: 700; letter-spacing: 3px; color: var(--accent); margin-bottom: 12px; }
+.hero-title { font-size: 48px; font-weight: 800; color: var(--fg); line-height: 1.15; margin-bottom: 14px; }
+.hero-sub { font-size: 15px; color: var(--muted); margin-bottom: 32px; }
+.hero-btns { display: flex; gap: 12px; justify-content: center; }
+.btn-primary { padding: 12px 28px; border-radius: 99px; background: var(--accent); color: var(--accent-fg); font-size: 14px; font-weight: 700; border: none; cursor: pointer; box-shadow: 0 4px 20px var(--accent-glow); transition: transform 0.15s; }
+.btn-primary:hover { transform: translateY(-2px); }
+.btn-outline { padding: 12px 28px; border-radius: 99px; background: transparent; color: var(--accent); font-size: 14px; font-weight: 700; border: 2px solid var(--accent); cursor: pointer; opacity: 0.7; }
+.hero-stats { display: flex; gap: 40px; justify-content: center; margin-top: 40px; }
+.stat-num { font-size: 28px; font-weight: 800; color: var(--fg); }
+.stat-label { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+/* ── Section ── */
+.section { padding: 48px 48px; }
+.section-tag { font-size: 10px; font-weight: 700; letter-spacing: 3px; color: var(--accent); margin-bottom: 8px; }
+.section-title { font-size: 28px; font-weight: 800; color: var(--fg); margin-bottom: 6px; }
+.section-sub { font-size: 13px; color: var(--muted); margin-bottom: 28px; }
+
+/* ── Service Cards ── */
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 40px; }
+.card {
+  background: var(--surface); border-radius: 20px; padding: 24px;
+  border: 1px solid var(--border); transition: transform 0.2s, box-shadow 0.2s; cursor: pointer;
+}
+.card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px var(--shadow); }
+.card-icon { font-size: 32px; margin-bottom: 14px; }
+.card-name { font-size: 16px; font-weight: 700; color: var(--fg); margin-bottom: 4px; }
+.card-desc { font-size: 12px; color: var(--muted); margin-bottom: 14px; line-height: 1.6; }
+.card-price { font-size: 13px; font-weight: 700; color: var(--accent); }
+.card-badge { display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: 10px; font-weight: 700; background: var(--badge-bg); color: var(--badge-fg); margin-bottom: 10px; }
+
+/* ── Shop Grid ── */
+.shop-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.product {
+  background: var(--surface); border-radius: 16px; overflow: hidden;
+  border: 1px solid var(--border); cursor: pointer; transition: transform 0.2s;
+}
+.product:hover { transform: translateY(-3px); }
+.product-img { height: 100px; display: flex; align-items: center; justify-content: center; font-size: 44px; background: var(--product-bg); }
+.product-body { padding: 12px; }
+.product-name { font-size: 12px; font-weight: 700; color: var(--fg); margin-bottom: 4px; }
+.product-price { font-size: 13px; font-weight: 800; color: var(--accent); }
+.product-add { float: right; background: var(--accent); color: var(--accent-fg); border: none; border-radius: 99px; padding: 4px 10px; font-size: 10px; font-weight: 700; cursor: pointer; }
+
+/* ── Monitor mini ── */
+.monitor-row { display: flex; gap: 16px; align-items: flex-start; }
+.cam-feed {
+  flex: 1; background: #0a0a0f; border-radius: 16px; padding: 12px;
+  border: 1px solid var(--border); aspect-ratio: 16/9;
+  display: flex; align-items: center; justify-content: center; flex-direction: column;
+  position: relative; overflow: hidden;
+}
+.cam-hud { position: absolute; top: 10px; left: 10px; font-size: 10px; color: #ff4444; font-weight: 700; font-family: monospace; }
+.cam-label { position: absolute; bottom: 8px; left: 8px; font-size: 9px; color: rgba(124,245,162,0.7); font-family: monospace; background: rgba(0,0,0,0.5); padding: 3px 8px; border-radius: 4px; }
+.cam-pet { font-size: 36px; }
+.sidebar-mini {
+  width: 180px; background: var(--surface); border-radius: 16px; padding: 14px;
+  border: 1px solid var(--border);
+}
+.sidebar-mini h4 { font-size: 11px; font-weight: 700; color: var(--fg); margin-bottom: 10px; }
+.pet-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.pet-avatar { width: 28px; height: 28px; border-radius: 99px; display: flex; align-items: center; justify-content: center; font-size: 14px; background: var(--badge-bg); }
+.pet-info { flex: 1; }
+.pet-name-s { font-size: 10px; font-weight: 700; color: var(--fg); }
+.pet-state { font-size: 9px; color: var(--muted); }
+.progress-bar { height: 3px; background: var(--border); border-radius: 99px; margin-top: 3px; }
+.progress-fill { height: 3px; border-radius: 99px; background: var(--accent); }
+
+/* ── THEME VARIABLES ── */
+
+/* A: Kem & Lavender */
+.theme-a {
+  --bg: #FFFBF7;
+  --nav-bg: rgba(255,251,247,0.9);
+  --surface: #F5F0EA;
+  --border: #E8DFD4;
+  --fg: #2D2535;
+  --muted: #9A8FA8;
+  --accent: #9B7FD4;
+  --accent-fg: #fff;
+  --accent-glow: rgba(155,127,212,0.3);
+  --hero-top: #F5F0FA;
+  --badge-bg: #EDE5FA;
+  --badge-fg: #7B5EA7;
+  --product-bg: #EDE5FA;
+  --shadow: rgba(155,127,212,0.15);
+}
+
+/* B: Hồng đào & Coral */
+.theme-b {
+  --bg: #FFF8F6;
+  --nav-bg: rgba(255,248,246,0.9);
+  --surface: #FFF0EC;
+  --border: #F5DDD6;
+  --fg: #3D1A12;
+  --muted: #A07060;
+  --accent: #FF7B5A;
+  --accent-fg: #fff;
+  --accent-glow: rgba(255,123,90,0.3);
+  --hero-top: #FFF0EC;
+  --badge-bg: #E6F9F4;
+  --badge-fg: #2A9A78;
+  --product-bg: #FFF0EC;
+  --shadow: rgba(255,123,90,0.15);
+}
+
+/* C: Sage & Vàng mật */
+.theme-c {
+  --bg: #F8FCF7;
+  --nav-bg: rgba(248,252,247,0.9);
+  --surface: #EEF6EB;
+  --border: #D8EDD3;
+  --fg: #1E3A1A;
+  --muted: #6A8A65;
+  --accent: #5BBF4E;
+  --accent-fg: #fff;
+  --accent-glow: rgba(91,191,78,0.3);
+  --hero-top: #EEF8EB;
+  --badge-bg: #FFF8E0;
+  --badge-fg: #B8860B;
+  --product-bg: #EEF6EB;
+  --shadow: rgba(91,191,78,0.15);
+}
+</style>
+</head>
+<body>
+
+<!-- Theme Switcher -->
+<div class="switcher">
+  <span>THEME:</span>
+  <button class="sw-btn sw-a active" onclick="setTheme('a', this)">A — Kem & Lavender</button>
+  <button class="sw-btn sw-b" onclick="setTheme('b', this)">B — Hồng đào & Coral</button>
+  <button class="sw-btn sw-c" onclick="setTheme('c', this)">C — Sage & Vàng mật</button>
+</div>
+
+<!-- Full App Demo -->
+<div class="page theme-a" id="app" style="background: var(--bg); color: var(--fg);">
+
+  <!-- Navbar -->
+  <nav class="nav">
+    <div class="nav-logo">🐾 PetNest</div>
+    <div class="nav-links">
+      <span class="nav-link">Trang chủ</span>
+      <span class="nav-link">Shop</span>
+      <span class="nav-link">Dịch vụ</span>
+      <span class="nav-link">Đặt lịch</span>
+      <span class="nav-link active">Camera</span>
+      <span class="nav-link">Thú cưng</span>
+    </div>
+    <div class="nav-actions">
+      <span class="lang-toggle">VI / EN</span>
+      <button class="nav-btn">Đặt lịch ngay</button>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-tag">PETNEST — CHĂM SÓC THÚ CƯNG</div>
+    <div class="hero-title">Nơi thú cưng<br>được yêu thương 🐾</div>
+    <div class="hero-sub">Grooming · Khách sạn thú cưng · Camera giám sát 24/7</div>
+    <div class="hero-btns">
+      <button class="btn-primary">Đặt lịch ngay</button>
+      <button class="btn-outline">Xem camera live</button>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">500+</div><div class="stat-label">Thú cưng hài lòng</div></div>
+      <div><div class="stat-num">4.9★</div><div class="stat-label">Đánh giá trung bình</div></div>
+      <div><div class="stat-num">24/7</div><div class="stat-label">Camera giám sát</div></div>
+    </div>
+  </div>
+
+  <!-- Services -->
+  <div class="section">
+    <div class="section-tag">DỊCH VỤ</div>
+    <div class="section-title">Chăm sóc toàn diện</div>
+    <div class="section-sub">Đội ngũ chuyên nghiệp, yêu thương thú cưng như của chính mình</div>
+    <div class="cards">
+      <div class="card">
+        <div class="card-icon">✂️</div>
+        <div class="card-badge">Phổ biến nhất</div>
+        <div class="card-name">Grooming</div>
+        <div class="card-desc">Tắm, sấy, cắt tỉa lông chuyên nghiệp. Thú cưng thơm tho, sạch sẽ.</div>
+        <div class="card-price">Từ 150,000đ</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">🏠</div>
+        <div class="card-badge">Có camera 24/7</div>
+        <div class="card-name">Khách sạn thú cưng</div>
+        <div class="card-desc">Phòng riêng thoải mái, chế độ ăn uống đầy đủ, theo dõi camera.</div>
+        <div class="card-price">Từ 200,000đ / đêm</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">🩺</div>
+        <div class="card-badge">Bác sĩ có chứng chỉ</div>
+        <div class="card-name">Khám thú y</div>
+        <div class="card-desc">Tư vấn sức khỏe, tiêm phòng, kiểm tra định kỳ.</div>
+        <div class="card-price">Từ 100,000đ</div>
+      </div>
+    </div>
+
+    <!-- Shop preview -->
+    <div class="section-tag">CỬA HÀNG</div>
+    <div class="section-title" style="margin-bottom:20px">Sản phẩm nổi bật</div>
+    <div class="shop-grid">
+      <div class="product">
+        <div class="product-img">🐟</div>
+        <div class="product-body">
+          <div class="product-name">Thức ăn mèo Royal Canin</div>
+          <div class="product-price">285,000đ <button class="product-add">+ Thêm</button></div>
+        </div>
+      </div>
+      <div class="product">
+        <div class="product-img">🦴</div>
+        <div class="product-body">
+          <div class="product-name">Bánh thưởng chó Pedigree</div>
+          <div class="product-price">120,000đ <button class="product-add">+ Thêm</button></div>
+        </div>
+      </div>
+      <div class="product">
+        <div class="product-img">🛁</div>
+        <div class="product-body">
+          <div class="product-name">Sữa tắm thú cưng</div>
+          <div class="product-price">95,000đ <button class="product-add">+ Thêm</button></div>
+        </div>
+      </div>
+      <div class="product">
+        <div class="product-img">🎾</div>
+        <div class="product-body">
+          <div class="product-name">Đồ chơi cho mèo</div>
+          <div class="product-price">75,000đ <button class="product-add">+ Thêm</button></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Monitor mini preview -->
+    <div style="margin-top:40px">
+      <div class="section-tag">CAMERA GIÁM SÁT</div>
+      <div class="section-title" style="margin-bottom:20px">Theo dõi thú cưng trực tiếp</div>
+      <div class="monitor-row">
+        <div class="cam-feed">
+          <div class="cam-hud">● LIVE</div>
+          <div class="cam-pet">🐱</div>
+          <div style="font-size:10px;color:rgba(255,255,255,0.4);margin-top:8px;font-family:monospace">Mochi — Đang tắm</div>
+          <div class="cam-label">Grooming Room · Cam 1</div>
+        </div>
+        <div class="cam-feed">
+          <div class="cam-hud">● LIVE</div>
+          <div class="cam-pet">🐶</div>
+          <div style="font-size:10px;color:rgba(255,255,255,0.4);margin-top:8px;font-family:monospace">Buddy — Đang ngủ</div>
+          <div class="cam-label">Pet Hotel · Cam 2</div>
+        </div>
+        <div class="sidebar-mini">
+          <h4>Thú cưng tại store</h4>
+          <div class="pet-row">
+            <div class="pet-avatar">🐱</div>
+            <div class="pet-info">
+              <div class="pet-name-s">Mochi</div>
+              <div class="pet-state">🥰 Đang tắm</div>
+              <div class="progress-bar"><div class="progress-fill" style="width:65%"></div></div>
+            </div>
+          </div>
+          <div class="pet-row">
+            <div class="pet-avatar">🐶</div>
+            <div class="pet-info">
+              <div class="pet-name-s">Buddy</div>
+              <div class="pet-state">😴 Đang ngủ</div>
+              <div class="progress-bar"><div class="progress-fill" style="width:30%"></div></div>
+            </div>
+          </div>
+          <div class="pet-row">
+            <div class="pet-avatar">🐰</div>
+            <div class="pet-info">
+              <div class="pet-name-s">Snowball</div>
+              <div class="pet-state">😌 Thư giãn</div>
+              <div class="progress-bar"><div class="progress-fill" style="width:80%"></div></div>
+            </div>
+          </div>
+          <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border)">
+            <div style="font-size:9px;font-weight:700;letter-spacing:1px;color:var(--muted);margin-bottom:8px">MÔI TRƯỜNG</div>
+            <div style="display:flex;justify-content:space-between;font-size:10px;margin-bottom:4px"><span style="color:var(--muted)">🌡️ Nhiệt độ</span><span style="color:var(--fg);font-weight:700">24.5°C</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:10px"><span style="color:var(--muted)">💧 Độ ẩm</span><span style="color:var(--fg);font-weight:700">58%</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function setTheme(theme, btn) {
+  const app = document.getElementById('app');
+  app.className = 'page theme-' + theme;
+  app.style.background = 'var(--bg)';
+  app.style.color = 'var(--fg)';
+  document.querySelectorAll('.sw-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>

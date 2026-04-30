@@ -4,12 +4,13 @@ export default {
   theme: {
     extend: {
       colors: {
-        bg: '#0A0A0F',
-        surface: '#13131A',
-        accent: '#7CF5A2',
-        danger: '#FF6B6B',
-        muted: '#555566',
-        foreground: '#F0F0F0',
+        bg: '#FFF8F6',
+        surface: '#FFF0EC',
+        border: '#F0D8D0',
+        accent: '#FF7B5A',
+        danger: '#E84040',
+        muted: '#A07060',
+        foreground: '#3D1A12',
       },
       fontFamily: {
         heading: ['"Be Vietnam Pro"', 'sans-serif'],

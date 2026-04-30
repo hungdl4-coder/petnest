@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Theme Preview</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Be Vietnam Pro', 'Segoe UI', sans-serif; background: #1a1a1a; padding: 32px; }
+  h1 { color: #fff; text-align: center; margin-bottom: 8px; font-size: 20px; }
+  .subtitle { color: #888; text-align: center; margin-bottom: 32px; font-size: 13px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+
+  /* ─── Card shell ─── */
+  .theme-card { border-radius: 20px; overflow: hidden; cursor: pointer; transition: transform 0.2s; }
+  .theme-card:hover { transform: scale(1.02); }
+
+  /* ─── Mini page mockup ─── */
+  .mock { padding: 16px; }
+  .mock-nav { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  .mock-logo { font-weight: 700; font-size: 14px; }
+  .mock-links { display: flex; gap: 10px; }
+  .mock-link { font-size: 10px; opacity: 0.55; }
+  .mock-link.active { opacity: 1; font-weight: 600; }
+
+  .mock-hero { text-align: center; padding: 16px 0 18px; }
+  .mock-tag { font-size: 9px; font-weight: 700; letter-spacing: 2px; opacity: 0.5; margin-bottom: 6px; }
+  .mock-title { font-size: 22px; font-weight: 800; line-height: 1.2; margin-bottom: 6px; }
+  .mock-sub { font-size: 10px; opacity: 0.5; margin-bottom: 14px; }
+  .mock-btns { display: flex; gap: 8px; justify-content: center; }
+  .mock-btn { padding: 6px 14px; border-radius: 99px; font-size: 10px; font-weight: 700; border: none; cursor: pointer; }
+  .mock-btn.outline { background: transparent; border: 1.5px solid; opacity: 0.55; }
+
+  .mock-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+  .mock-svc { border-radius: 12px; padding: 10px 12px; }
+  .mock-svc-icon { font-size: 20px; margin-bottom: 4px; }
+  .mock-svc-name { font-size: 10px; font-weight: 700; margin-bottom: 2px; }
+  .mock-svc-price { font-size: 9px; opacity: 0.5; }
+
+  .mock-label { font-size: 8px; font-weight: 700; letter-spacing: 1.5px; opacity: 0.45; margin-bottom: 6px; }
+  .mock-badge { display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: 9px; font-weight: 700; }
+
+  /* ─── Label ─── */
+  .card-label { padding: 14px 16px; }
+  .card-label h3 { font-weight: 700; font-size: 14px; margin-bottom: 4px; }
+  .card-label p { font-size: 11px; opacity: 0.6; line-height: 1.5; }
+
+  /* ──────────────────────────────────────
+     THEME A — Kem & Tím Lavender
+  ────────────────────────────────────── */
+  .a { background: #FFFBF7; }
+  .a .card-label { background: #F5F0EA; border-top: 1px solid #E8E0D4; color: #2D2535; }
+  .a .mock { background: #FFFBF7; color: #2D2535; }
+  .a .mock-nav { border-bottom: 1px solid #EDE5DA; padding-bottom: 12px; }
+  .a .mock-logo { color: #7B5EA7; }
+  .a .mock-link.active { color: #7B5EA7; }
+  .a .mock-btn { background: #9B7FD4; color: #fff; }
+  .a .mock-btn.outline { border-color: #9B7FD4; color: #9B7FD4; background: transparent; }
+  .a .mock-svc { background: #F5F0EA; }
+  .a .mock-badge { background: #EDE5FA; color: #7B5EA7; }
+
+  /* ──────────────────────────────────────
+     THEME B — Hồng đào & Mint
+  ────────────────────────────────────── */
+  .b { background: #FFF8F6; }
+  .b .card-label { background: #FFF0EC; border-top: 1px solid #F5DDD6; color: #3D1A12; }
+  .b .mock { background: #FFF8F6; color: #3D1A12; }
+  .b .mock-nav { border-bottom: 1px solid #F5DDD6; padding-bottom: 12px; }
+  .b .mock-logo { color: #E8714A; }
+  .b .mock-link.active { color: #E8714A; }
+  .b .mock-btn { background: #FF7B5A; color: #fff; }
+  .b .mock-btn.outline { border-color: #FF7B5A; color: #FF7B5A; background: transparent; }
+  .b .mock-svc { background: #FFF0EC; }
+  .b .mock-badge { background: #E6F9F4; color: #2A9A78; }
+
+  /* ──────────────────────────────────────
+     THEME C — Xanh lá sage & Vàng nhạt
+  ────────────────────────────────────── */
+  .c { background: #F8FCF7; }
+  .c .card-label { background: #EEF6EB; border-top: 1px solid #D8EDD3; color: #1E3A1A; }
+  .c .mock { background: #F8FCF7; color: #1E3A1A; }
+  .c .mock-nav { border-bottom: 1px solid #D8EDD3; padding-bottom: 12px; }
+  .c .mock-logo { color: #4A9E3F; }
+  .c .mock-link.active { color: #4A9E3F; }
+  .c .mock-btn { background: #5BBF4E; color: #fff; }
+  .c .mock-btn.outline { border-color: #5BBF4E; color: #5BBF4E; background: transparent; }
+  .c .mock-svc { background: #EEF6EB; }
+  .c .mock-badge { background: #FFF8E0; color: #B8860B; }
+</style>
+</head>
+<body>
+<h1>Chọn bảng màu cho PetNest</h1>
+<p class="subtitle">Cả 3 đều là light mode — ấm áp, thân thiện hơn dark mode hiện tại</p>
+
+<div class="grid">
+
+  <!-- THEME A -->
+  <div class="theme-card a">
+    <div class="mock">
+      <div class="mock-nav">
+        <div class="mock-logo">🐾 PetNest</div>
+        <div class="mock-links">
+          <span class="mock-link">Shop</span>
+          <span class="mock-link">Dịch vụ</span>
+          <span class="mock-link active">Camera</span>
+        </div>
+      </div>
+      <div class="mock-hero">
+        <div class="mock-tag">DỊCH VỤ</div>
+        <div class="mock-title" style="color:#2D2535">Chăm sóc<br>thú cưng 🐱</div>
+        <div class="mock-sub">Chuyên nghiệp · Tận tâm · Yêu thương</div>
+        <div class="mock-btns">
+          <button class="mock-btn a">Đặt lịch ngay</button>
+          <button class="mock-btn outline a">Xem dịch vụ</button>
+        </div>
+      </div>
+      <div class="mock-cards">
+        <div class="mock-svc a">
+          <div class="mock-svc-icon">✂️</div>
+          <div class="mock-svc-name" style="color:#2D2535">Grooming</div>
+          <div class="mock-svc-price">từ 150k</div>
+        </div>
+        <div class="mock-svc a">
+          <div class="mock-svc-icon">🏠</div>
+          <div class="mock-svc-name" style="color:#2D2535">Pet Hotel</div>
+          <div class="mock-svc-price">từ 200k/đêm</div>
+        </div>
+      </div>
+      <div class="mock-label">TRẠNG THÁI</div>
+      <span class="mock-badge a">😴 Đang ngủ</span>
+    </div>
+    <div class="card-label a">
+      <h3>A — Kem & Lavender</h3>
+      <p>Nền kem ấm, tím lavender làm accent. Sang trọng, dịu dàng. Hợp với brand cao cấp.</p>
+    </div>
+  </div>
+
+  <!-- THEME B -->
+  <div class="theme-card b">
+    <div class="mock">
+      <div class="mock-nav">
+        <div class="mock-logo" style="color:#E8714A">🐾 PetNest</div>
+        <div class="mock-links">
+          <span class="mock-link" style="color:#3D1A12">Shop</span>
+          <span class="mock-link" style="color:#3D1A12">Dịch vụ</span>
+          <span class="mock-link active" style="color:#E8714A">Camera</span>
+        </div>
+      </div>
+      <div class="mock-hero">
+        <div class="mock-tag" style="color:#E8714A">DỊCH VỤ</div>
+        <div class="mock-title" style="color:#3D1A12">Chăm sóc<br>thú cưng 🐶</div>
+        <div class="mock-sub" style="color:#3D1A12">Chuyên nghiệp · Tận tâm · Yêu thương</div>
+        <div class="mock-btns">
+          <button class="mock-btn b">Đặt lịch ngay</button>
+          <button class="mock-btn outline b">Xem dịch vụ</button>
+        </div>
+      </div>
+      <div class="mock-cards">
+        <div class="mock-svc b">
+          <div class="mock-svc-icon">✂️</div>
+          <div class="mock-svc-name" style="color:#3D1A12">Grooming</div>
+          <div class="mock-svc-price" style="color:#3D1A12;opacity:0.5">từ 150k</div>
+        </div>
+        <div class="mock-svc b">
+          <div class="mock-svc-icon">🏠</div>
+          <div class="mock-svc-name" style="color:#3D1A12">Pet Hotel</div>
+          <div class="mock-svc-price" style="color:#3D1A12;opacity:0.5">từ 200k/đêm</div>
+        </div>
+      </div>
+      <div class="mock-label" style="color:#3D1A12">TRẠNG THÁI</div>
+      <span class="mock-badge b">🥰 Đang được chăm sóc</span>
+    </div>
+    <div class="card-label b">
+      <h3>B — Hồng đào & Coral</h3>
+      <p>Nền hồng nhạt, cam coral năng động. Vui tươi, dễ thương nhất. Hợp với thú cưng nhỏ.</p>
+    </div>
+  </div>
+
+  <!-- THEME C -->
+  <div class="theme-card c">
+    <div class="mock">
+      <div class="mock-nav">
+        <div class="mock-logo" style="color:#4A9E3F">🐾 PetNest</div>
+        <div class="mock-links">
+          <span class="mock-link" style="color:#1E3A1A">Shop</span>
+          <span class="mock-link" style="color:#1E3A1A">Dịch vụ</span>
+          <span class="mock-link active" style="color:#4A9E3F">Camera</span>
+        </div>
+      </div>
+      <div class="mock-hero">
+        <div class="mock-tag" style="color:#4A9E3F">DỊCH VỤ</div>
+        <div class="mock-title" style="color:#1E3A1A">Chăm sóc<br>thú cưng 🐰</div>
+        <div class="mock-sub" style="color:#1E3A1A">Chuyên nghiệp · Tận tâm · Yêu thương</div>
+        <div class="mock-btns">
+          <button class="mock-btn c">Đặt lịch ngay</button>
+          <button class="mock-btn outline c">Xem dịch vụ</button>
+        </div>
+      </div>
+      <div class="mock-cards">
+        <div class="mock-svc c">
+          <div class="mock-svc-icon">✂️</div>
+          <div class="mock-svc-name" style="color:#1E3A1A">Grooming</div>
+          <div class="mock-svc-price" style="color:#1E3A1A;opacity:0.5">từ 150k</div>
+        </div>
+        <div class="mock-svc c">
+          <div class="mock-svc-icon">🏠</div>
+          <div class="mock-svc-name" style="color:#1E3A1A">Pet Hotel</div>
+          <div class="mock-svc-price" style="color:#1E3A1A;opacity:0.5">từ 200k/đêm</div>
+        </div>
+      </div>
+      <div class="mock-label" style="color:#1E3A1A">TRẠNG THÁI</div>
+      <span class="mock-badge c">🎉 Vừa xong dịch vụ</span>
+    </div>
+    <div class="card-label c">
+      <h3>C — Sage & Vàng mật</h3>
+      <p>Nền xanh lá nhạt, accent xanh thiên nhiên. Tươi mát, gần gũi. Gợi cảm giác ngoài trời.</p>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

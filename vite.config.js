@@ -6,8 +6,9 @@ export default defineConfig({
   server: {
     proxy: {
       '/imou-api': {
-        target: 'https://openapi.imoulife.com',
+        target: 'https://open.imoulife.com',
         changeOrigin: true,
+        secure: false,
         rewrite: (path) => path.replace(/^\/imou-api/, ''),
       },
     },

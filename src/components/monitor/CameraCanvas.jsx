@@ -359,7 +359,7 @@ export default function CameraCanvas({ roomId, roomLabel, pets }) {
   }, [roomId, roomLabel])
 
   return (
-    <div className="relative bg-bg rounded-2xl overflow-hidden border border-accent/20 shadow-[0_0_40px_rgba(124,245,162,0.05)]">
+    <div className="relative bg-bg rounded-2xl overflow-hidden border border-accent/20 shadow-[0_0_40px_rgba(255,123,90,0.08)]">
       <canvas ref={canvasRef} width={640} height={360} className="w-full" />
     </div>
   )

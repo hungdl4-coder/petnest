@@ -1,16 +1,8 @@
 import { useState, useEffect, useRef } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import { useCartStore } from '../../store/cartStore'
 import { useAuthStore, getMemberTier } from '../../store/authStore'
-
-const links = [
-  { to: '/', label: 'Trang chủ' },
-  { to: '/shop', label: 'Shop' },
-  { to: '/services', label: 'Dịch vụ' },
-  { to: '/booking', label: 'Đặt lịch' },
-  { to: '/monitor', label: 'Camera' },
-  { to: '/my-pets', label: 'Thú cưng' },
-]
 
 const TIER_STYLES = {
   silver:  'bg-slate-400/20 text-slate-300 border border-slate-400/40',
@@ -19,6 +11,7 @@ const TIER_STYLES = {
 }
 
 export default function Navbar() {
+  const { t, i18n } = useTranslation()
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [dropdownOpen, setDropdownOpen] = useState(false)
@@ -31,6 +24,15 @@ export default function Navbar() {
   const navigate = useNavigate()
 
   const tier = user ? getMemberTier(user.id) : null
+
+  const links = [
+    { to: '/', label: t('nav.home') },
+    { to: '/shop', label: t('nav.shop') },
+    { to: '/services', label: t('nav.services') },
+    { to: '/booking', label: t('nav.booking') },
+    { to: '/monitor', label: t('nav.camera') },
+    { to: '/my-pets', label: t('nav.myPets') },
+  ]
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20)
@@ -52,6 +54,10 @@ export default function Navbar() {
     logout()
     setDropdownOpen(false)
     navigate('/')
+  }
+
+  function toggleLang() {
+    i18n.changeLanguage(i18n.language === 'vi' ? 'en' : 'vi')
   }
 
   const initials = user ? user.name.split(' ').map((w) => w[0]).join('').slice(0, 2).toUpperCase() : ''
@@ -78,7 +84,15 @@ export default function Navbar() {
           ))}
         </div>
 
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-3">
+          {/* Language toggle */}
+          <button
+            onClick={toggleLang}
+            className="hidden md:block font-mono text-xs text-muted hover:text-accent transition-colors border border-muted/30 px-2 py-1 rounded-full"
+          >
+            {t('nav.lang')}
+          </button>
+
           <button onClick={toggleCart} className="relative text-foreground hover:text-accent transition-colors">
             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
@@ -95,7 +109,7 @@ export default function Navbar() {
               to="/login"
               className="hidden md:block bg-accent text-bg text-sm font-semibold px-4 py-2 rounded-full hover:bg-accent/90 transition-colors"
             >
-              Đăng nhập
+              {t('nav.login')}
             </Link>
           ) : (
             <div className="relative" ref={dropdownRef}>
@@ -124,7 +138,7 @@ export default function Navbar() {
                       onClick={() => setDropdownOpen(false)}
                       className="block px-4 py-2 text-sm text-foreground hover:bg-bg transition-colors"
                     >
-                      {tier.emoji} Hạng {tier.label}
+                      {tier.emoji} {t('nav.tier', { label: tier.label })}
                     </Link>
                   )}
                   {isAdmin() && (
@@ -133,7 +147,7 @@ export default function Navbar() {
                       onClick={() => setDropdownOpen(false)}
                       className="block px-4 py-2 text-sm text-accent hover:bg-bg transition-colors"
                     >
-                      ⚙️ Admin Panel
+                      {t('nav.admin')}
                     </Link>
                   )}
                   <Link
@@ -141,13 +155,20 @@ export default function Navbar() {
                     onClick={() => setDropdownOpen(false)}
                     className="block px-4 py-2 text-sm text-foreground hover:bg-bg transition-colors"
                   >
-                    👤 Hồ sơ
+                    👤 {t('nav.profile')}
+                  </Link>
+                  <Link
+                    to="/orders"
+                    onClick={() => setDropdownOpen(false)}
+                    className="block px-4 py-2 text-sm text-foreground hover:bg-bg transition-colors"
+                  >
+                    📦 {t('nav.orders')}
                   </Link>
                   <button
                     onClick={handleLogout}
                     className="block w-full text-left px-4 py-2 text-sm text-foreground hover:bg-bg hover:text-accent transition-colors"
                   >
-                    Đăng xuất
+                    {t('nav.logout')}
                   </button>
                 </div>
               )}
@@ -174,13 +195,16 @@ export default function Navbar() {
               {l.label}
             </NavLink>
           ))}
+          <button onClick={() => { toggleLang(); setMenuOpen(false) }} className="text-left text-sm font-medium text-muted">
+            {i18n.language === 'vi' ? 'English' : 'Tiếng Việt'}
+          </button>
           {!user ? (
             <Link to="/login" onClick={() => setMenuOpen(false)} className="text-sm font-medium text-accent">
-              Đăng nhập
+              {t('nav.login')}
             </Link>
           ) : (
             <button onClick={() => { handleLogout(); setMenuOpen(false) }} className="text-left text-sm font-medium text-foreground">
-              Đăng xuất ({user.name})
+              {t('nav.logout')} ({user.name})
             </button>
           )}
         </div>

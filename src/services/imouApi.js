@@ -26,7 +26,12 @@ async function call(cmd, params = {}, token = null) {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ system: buildSystem(token), params }),
   })
-  const json = await res.json()
+  const text = await res.text()
+  if (!text) throw new Error(`IMOU [${cmd}] empty response (HTTP ${res.status}). Proxy có thể chưa hoạt động — thử restart dev server.`)
+  let json
+  try { json = JSON.parse(text) } catch {
+    throw new Error(`IMOU [${cmd}] invalid JSON (HTTP ${res.status}): ${text.slice(0, 200)}`)
+  }
   if (json.result?.code !== '0') {
     throw new Error(`IMOU [${cmd}] ${json.result?.msg ?? 'error'} (code: ${json.result?.code})`)
   }
