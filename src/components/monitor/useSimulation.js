@@ -93,19 +93,30 @@ export function useSimulation() {
     return () => clearInterval(tick)
   }, [])
 
-  // Metrics fluctuation every 5s
+  // Temp + activity fluctuation every 5s
   useEffect(() => {
     const tick = setInterval(() => {
       setPets((p) => {
         const active = p.filter((pet) => !['sleeping', 'lying_down', 'waiting'].includes(pet.state)).length
         setMetrics((m) => ({
+          ...m,
           temp:     parseFloat(clamp(m.temp + (Math.random() - 0.5) * 0.4, 23, 26).toFixed(1)),
-          humidity: Math.round(clamp(m.humidity + (Math.random() - 0.5) * 2, 50, 65)),
           activity: Math.round((active / p.length) * 100),
         }))
         return p
       })
     }, 5000)
+    return () => clearInterval(tick)
+  }, [])
+
+  // Humidity fluctuation every 8s (separate interval per spec)
+  useEffect(() => {
+    const tick = setInterval(() => {
+      setMetrics((m) => ({
+        ...m,
+        humidity: Math.round(clamp(m.humidity + (Math.random() - 0.5) * 2, 50, 65)),
+      }))
+    }, 8000)
     return () => clearInterval(tick)
   }, [])
 
