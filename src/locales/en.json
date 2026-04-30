@@ -244,7 +244,12 @@
     "noAccount": "Don't have an account?",
     "registerLink": "Register now",
     "hasAccount": "Already have an account?",
-    "loginLink": "Log In"
+    "loginLink": "Log In",
+    "orContinueWith": "Or continue with",
+    "continueWithGoogle": "Continue with Google",
+    "continueWithFacebook": "Continue with Facebook",
+    "oauthConflict": "This email is registered with a different method. Try signing in with Google or email/password.",
+    "unknownError": "Something went wrong. Please try again."
   },
   "profile": {
     "label": "Account",

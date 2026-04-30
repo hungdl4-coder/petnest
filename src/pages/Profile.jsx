@@ -41,8 +41,14 @@ export default function Profile() {
       <SectionTitle label={t('profile.label')} title={t('profile.title')} />
 
       <div className="bg-surface rounded-2xl border border-border p-6 mb-6 flex items-center gap-5">
-        <div className="w-16 h-16 rounded-full bg-accent text-bg text-xl font-bold flex items-center justify-center flex-shrink-0">
-          {user.name.split(' ').map((w) => w[0]).join('').slice(0, 2).toUpperCase()}
+        <div className="w-16 h-16 rounded-full flex-shrink-0 overflow-hidden">
+          {user.photoURL ? (
+            <img src={user.photoURL} alt={user.name} className="w-full h-full object-cover" referrerPolicy="no-referrer" />
+          ) : (
+            <div className="w-full h-full bg-accent text-bg text-xl font-bold flex items-center justify-center">
+              {user.name.split(' ').map((w) => w[0]).join('').slice(0, 2).toUpperCase()}
+            </div>
+          )}
         </div>
         <div>
           <div className="text-foreground font-semibold text-lg">{user.name}</div>

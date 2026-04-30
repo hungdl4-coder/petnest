@@ -244,7 +244,12 @@
     "noAccount": "Chưa có tài khoản?",
     "registerLink": "Đăng ký ngay",
     "hasAccount": "Đã có tài khoản?",
-    "loginLink": "Đăng nhập"
+    "loginLink": "Đăng nhập",
+    "orContinueWith": "Hoặc tiếp tục với",
+    "continueWithGoogle": "Tiếp tục với Google",
+    "continueWithFacebook": "Tiếp tục với Facebook",
+    "oauthConflict": "Email này đã được đăng ký theo cách khác. Hãy thử đăng nhập bằng Google hoặc email/mật khẩu.",
+    "unknownError": "Đã có lỗi xảy ra. Vui lòng thử lại."
   },
   "profile": {
     "label": "Tài khoản",

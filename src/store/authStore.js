@@ -1,33 +1,42 @@
 import { create } from 'zustand'
-import { persist } from 'zustand/middleware'
+import {
+  signInWithEmailAndPassword,
+  createUserWithEmailAndPassword,
+  signInWithPopup,
+  signOut,
+  updateProfile,
+} from 'firebase/auth'
+import { auth, googleProvider, facebookProvider } from '../lib/firebase'
 
-const MOCK_USERS = [
-  { id: 1, name: 'Admin', email: 'admin@petnest.vn', password: 'admin123', role: 'admin', registeredAt: '2024-01-01' },
-  { id: 2, name: 'Nguyễn Văn A', email: 'user@petnest.vn', password: 'user123', role: 'customer', registeredAt: '2024-02-15' },
-]
+// ---------------------------------------------------------------------------
+// Admin email whitelist (from .env.local)
+// ---------------------------------------------------------------------------
+const ADMIN_EMAILS = (import.meta.env.VITE_ADMIN_EMAILS ?? '')
+  .split(',')
+  .map((e) => e.trim())
+  .filter(Boolean)
 
-function getAllUsers() {
-  const stored = localStorage.getItem('petnest-registered-users')
-  const extra = stored ? JSON.parse(stored) : []
-  return [...MOCK_USERS, ...extra]
+function deriveRole(email) {
+  return ADMIN_EMAILS.includes(email) ? 'admin' : 'customer'
 }
 
-export function getMemberTier(userId) {
+// ---------------------------------------------------------------------------
+// Member tier calculation (reads orders from localStorage by uid)
+// ---------------------------------------------------------------------------
+export function getMemberTier(uid) {
   const stored = localStorage.getItem('petnest-orders')
-  const lsOrders = stored ? JSON.parse(stored) : []
-  const mockOrders = window.__MOCK_ORDERS__ || []
-  const allOrders = [...mockOrders, ...lsOrders]
+  const allOrders = stored ? JSON.parse(stored) : []
   const cutoff = new Date()
   cutoff.setFullYear(cutoff.getFullYear() - 1)
 
   const annual = allOrders
     .filter(
       (o) =>
-        o.customerId === userId &&
+        o.uid === uid &&
         o.status !== 'cancelled' &&
-        new Date(o.date || o.createdAt) >= cutoff
+        new Date(o.date ?? o.createdAt) >= cutoff
     )
-    .reduce((sum, o) => sum + (o.total || 0), 0)
+    .reduce((sum, o) => sum + (o.total ?? 0), 0)
 
   if (annual >= 15_000_000) return { tier: 'diamond', label: 'Kim cương', emoji: '💎', discount: 0.15, spending: annual }
   if (annual >= 8_000_000)  return { tier: 'gold',    label: 'Vàng',      emoji: '🥇', discount: 0.10, spending: annual }
@@ -35,48 +44,102 @@ export function getMemberTier(userId) {
   return { tier: 'none', label: '', emoji: '', discount: 0, spending: annual }
 }
 
-export const useAuthStore = create(
-  persist(
-    (set, get) => ({
-      user: null,
+// ---------------------------------------------------------------------------
+// Firebase error code → i18n key
+// ---------------------------------------------------------------------------
+function mapFirebaseError(code) {
+  const map = {
+    'auth/user-not-found':                           'auth.wrongCredentials',
+    'auth/wrong-password':                           'auth.wrongCredentials',
+    'auth/invalid-credential':                       'auth.wrongCredentials',
+    'auth/email-already-in-use':                     'auth.emailTaken',
+    'auth/weak-password':                            'auth.passwordTooShort',
+    'auth/account-exists-with-different-credential': 'auth.oauthConflict',
+    'auth/popup-closed-by-user':                     null, // silently ignored
+    'auth/cancelled-popup-request':                  null,
+  }
+  return map[code] ?? 'auth.unknownError'
+}
 
-      login(email, password) {
-        const found = getAllUsers().find(
-          (u) => u.email === email && u.password === password
-        )
-        if (!found) return false
-        const { password: _, ...safe } = found
-        set({ user: safe })
-        return true
-      },
+// ---------------------------------------------------------------------------
+// Zustand store
+// ---------------------------------------------------------------------------
+export const useAuthStore = create((set, get) => ({
+  user: null,
+  loading: true, // true until onAuthStateChanged fires the first time
 
-      logout() {
-        set({ user: null })
-      },
+  // ── internal helpers (used by authListener.js) ──────────────────────────
+  _setUser:    (user)    => set({ user }),
+  _setLoading: (loading) => set({ loading }),
+  _deriveRole: deriveRole,
 
-      register(name, email, password) {
-        const exists = getAllUsers().some((u) => u.email === email)
-        if (exists) return false
-        const stored = localStorage.getItem('petnest-registered-users')
-        const extra = stored ? JSON.parse(stored) : []
-        const newUser = {
-          id: Date.now(),
+  // ── login with email + password ──────────────────────────────────────────
+  async login(email, password) {
+    try {
+      await signInWithEmailAndPassword(auth, email, password)
+      return { ok: true }
+    } catch (e) {
+      const key = mapFirebaseError(e.code)
+      if (!key) return { ok: false, errorKey: null }
+      return { ok: false, errorKey: key }
+    }
+  },
+
+  // ── Google OAuth ──────────────────────────────────────────────────────────
+  async loginWithGoogle() {
+    try {
+      await signInWithPopup(auth, googleProvider)
+      return { ok: true }
+    } catch (e) {
+      const key = mapFirebaseError(e.code)
+      if (!key) return { ok: false, errorKey: null }
+      return { ok: false, errorKey: key }
+    }
+  },
+
+  // ── Facebook OAuth ────────────────────────────────────────────────────────
+  async loginWithFacebook() {
+    try {
+      await signInWithPopup(auth, facebookProvider)
+      return { ok: true }
+    } catch (e) {
+      const key = mapFirebaseError(e.code)
+      if (!key) return { ok: false, errorKey: null }
+      return { ok: false, errorKey: key }
+    }
+  },
+
+  // ── register with email + password ───────────────────────────────────────
+  async register(name, email, password) {
+    try {
+      const credential = await createUserWithEmailAndPassword(auth, email, password)
+      await updateProfile(credential.user, { displayName: name })
+      // Patch user immediately (onAuthStateChanged fires after, but displayName
+      // might not be set yet in that callback)
+      set({
+        user: {
+          uid:          credential.user.uid,
           name,
-          email,
-          password,
-          role: 'customer',
+          email:        credential.user.email,
+          photoURL:     credential.user.photoURL ?? null,
+          role:         deriveRole(credential.user.email),
           registeredAt: new Date().toISOString().split('T')[0],
-        }
-        localStorage.setItem('petnest-registered-users', JSON.stringify([...extra, newUser]))
-        const { password: _, ...safe } = newUser
-        set({ user: safe })
-        return true
-      },
+        },
+      })
+      return { ok: true }
+    } catch (e) {
+      const key = mapFirebaseError(e.code)
+      return { ok: false, errorKey: key ?? 'auth.unknownError' }
+    }
+  },
 
-      isAdmin() {
-        return get().user?.role === 'admin'
-      },
-    }),
-    { name: 'petnest-auth' }
-  )
-)
+  // ── logout ────────────────────────────────────────────────────────────────
+  logout() {
+    signOut(auth)
+  },
+
+  // ── helpers ───────────────────────────────────────────────────────────────
+  isAdmin() {
+    return get().user?.role === 'admin'
+  },
+}))
