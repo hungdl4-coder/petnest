@@ -10,7 +10,7 @@
     "badge": "Bán chạy",
     "rating": 4.8,
     "reviews": 142,
-    "image": "https://placehold.co/400x400/13131A/7CF5A2?text=Royal+Canin",
+    "image": "https://images.unsplash.com/photo-1574158622682-e40e69881006?w=400&h=400&fit=crop&auto=format&q=80",
     "description": "Thức ăn hạt cao cấp dành riêng cho mèo trưởng thành, giàu protein và dưỡng chất thiết yếu.",
     "description_en": "Premium dry food specially formulated for adult cats, rich in protein and essential nutrients.",
     "inStock": true
@@ -26,7 +26,7 @@
     "badge": "Mới",
     "rating": 4.5,
     "reviews": 38,
-    "image": "https://placehold.co/400x400/13131A/7CF5A2?text=Dog+Collar",
+    "image": "https://images.unsplash.com/photo-1601758174114-e711b89f69c1?w=400&h=400&fit=crop&auto=format&q=80",
     "description": "Vòng cổ da bò thật, bền đẹp, có thể điều chỉnh kích thước phù hợp mọi giống chó.",
     "description_en": "Genuine leather collar, durable and stylish, adjustable size to fit all dog breeds.",
     "inStock": true
@@ -42,7 +42,7 @@
     "badge": "Giảm giá",
     "rating": 4.3,
     "reviews": 21,
-    "image": "https://placehold.co/400x400/13131A/7CF5A2?text=Rabbit+Cage",
+    "image": "https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?w=400&h=400&fit=crop&auto=format&q=80",
     "description": "Chuồng inox cao cấp, thoáng khí, dễ vệ sinh, phù hợp cho thỏ và các thú nhỏ.",
     "description_en": "Premium stainless steel cage, well-ventilated, easy to clean, suitable for rabbits and small pets.",
     "inStock": true
@@ -58,7 +58,7 @@
     "badge": null,
     "rating": 4.6,
     "reviews": 89,
-    "image": "https://placehold.co/400x400/13131A/7CF5A2?text=Pet+Shampoo",
+    "image": "https://images.unsplash.com/photo-1518717758536-85ae29035b6d?w=400&h=400&fit=crop&auto=format&q=80",
     "description": "Sữa tắm chiết xuất tự nhiên, không kích ứng da, giúp lông bóng mượt và thơm lâu.",
     "description_en": "Natural extract shampoo, non-irritating, leaves coat shiny and long-lasting fresh.",
     "inStock": true
@@ -74,7 +74,7 @@
     "badge": "Mới",
     "rating": 4.7,
     "reviews": 203,
-    "image": "https://placehold.co/400x400/13131A/7CF5A2?text=Pate+Whiskas",
+    "image": "https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=400&h=400&fit=crop&auto=format&q=80",
     "description": "Pate mềm giàu dinh dưỡng cho mèo con từ 2-12 tháng tuổi.",
     "description_en": "Soft, nutrition-rich pate for kittens aged 2–12 months.",
     "inStock": true
@@ -90,7 +90,7 @@
     "badge": "Giảm giá",
     "rating": 4.9,
     "reviews": 311,
-    "image": "https://placehold.co/400x400/13131A/7CF5A2?text=Frontline",
+    "image": "https://images.unsplash.com/photo-1628009368231-7bb7cfcb0def?w=400&h=400&fit=crop&auto=format&q=80",
     "description": "Phòng và trị ve, bọ chét hiệu quả trong 1 tháng. An toàn cho chó từ 2kg trở lên.",
     "description_en": "Effective tick and flea prevention for 1 month. Safe for dogs from 2kg and above.",
     "inStock": true
@@ -106,7 +106,7 @@
     "badge": null,
     "rating": 4.4,
     "reviews": 67,
-    "image": "https://placehold.co/400x400/13131A/7CF5A2?text=Cat+Toy",
+    "image": "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=400&h=400&fit=crop&auto=format&q=80",
     "description": "Cần câu mèo dài 60cm, lông vũ thay thế được, giúp mèo vận động và giảm stress.",
     "description_en": "60cm cat wand with replaceable feather tip, promotes exercise and reduces stress.",
     "inStock": true
@@ -122,7 +122,7 @@
     "badge": "Bán chạy",
     "rating": 4.6,
     "reviews": 178,
-    "image": "https://placehold.co/400x400/13131A/7CF5A2?text=Pedigree",
+    "image": "https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=400&h=400&fit=crop&auto=format&q=80",
     "description": "Thức ăn khô cân bằng dinh dưỡng cho chó lớn trên 25kg, giúp xương chắc và cơ bắp khỏe.",
     "description_en": "Balanced dry food for large dogs over 25kg, supports strong bones and healthy muscles.",
     "inStock": false
