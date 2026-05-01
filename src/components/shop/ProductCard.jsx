@@ -36,7 +36,12 @@ export default function ProductCard({ product }) {
   return (
     <Link to={`/shop/${product.id}`} className="group bg-surface rounded-2xl overflow-hidden border border-border hover:border-accent/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_30px_rgba(124,245,162,0.1)] block">
       <div className="relative overflow-hidden aspect-square">
-        <img src={product.image} alt={product.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+        <img
+          src={product.image}
+          alt={product.name}
+          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          onError={(e) => { e.target.src = `https://placehold.co/400x400/FFF0EC/FF7B5A?text=${encodeURIComponent(product.name[0])}` }}
+        />
         {product.badge && (
           <div className="absolute top-3 left-3">
             <Badge variant={badgeVariant(product.badge)}>{badgeLabel(product.badge)}</Badge>
